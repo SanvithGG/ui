@@ -281,6 +281,7 @@ describe("DataGrid", () => {
     const select2 = screen.getByRole("combobox", { name: "Status" })
     await user.selectOptions(select2, "active")
     await user.keyboard("{Escape}")
+    expect(statusCell).toHaveTextContent("draft")
 
     // Boolean checkbox toggle
     const checkboxes = screen.getAllByRole("checkbox", { name: "Active" })
