@@ -13,13 +13,43 @@ describe("PasswordInput", () => {
     const user = userEvent.setup()
     render(<PasswordInput aria-label="Password" defaultValue="hunter2" />)
     const input = screen.getByLabelText("Password")
+    const toggle = screen.getByRole("button", { name: "Show password" })
 
     expect(input).toHaveAttribute("type", "password")
-    await user.click(screen.getByRole("button", { name: "Show password" }))
+    expect(toggle).toHaveAttribute("aria-pressed", "false")
+
+    await user.click(toggle)
     expect(input).toHaveAttribute("type", "text")
-    expect(
-      screen.getByRole("button", { name: "Hide password" })
-    ).toHaveAttribute("aria-pressed", "true")
+    expect(toggle).toHaveAccessibleName("Show password")
+    expect(toggle).toHaveAttribute("aria-pressed", "true")
+    expect(screen.queryByRole("button", { name: "Hide password" })).toBeNull()
+
+    await user.click(toggle)
+    expect(input).toHaveAttribute("type", "password")
+    expect(toggle).toHaveAccessibleName("Show password")
+    expect(toggle).toHaveAttribute("aria-pressed", "false")
+  })
+
+  it("toggles visibility with the keyboard", async () => {
+    const user = userEvent.setup()
+    render(<PasswordInput aria-label="Password" defaultValue="hunter2" />)
+    const input = screen.getByLabelText("Password")
+    const toggle = screen.getByRole("button", { name: "Show password" })
+
+    await user.tab()
+    expect(input).toHaveFocus()
+    await user.tab()
+    expect(toggle).toHaveFocus()
+
+    await user.keyboard("{Enter}")
+    expect(input).toHaveAttribute("type", "text")
+    expect(toggle).toHaveAccessibleName("Show password")
+    expect(toggle).toHaveAttribute("aria-pressed", "true")
+
+    await user.keyboard(" ")
+    expect(input).toHaveAttribute("type", "password")
+    expect(toggle).toHaveAccessibleName("Show password")
+    expect(toggle).toHaveAttribute("aria-pressed", "false")
   })
 
   it("disables the toggle with the input", () => {

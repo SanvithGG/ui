@@ -61,7 +61,7 @@ function PasswordInput({
       <button
         type="button"
         data-slot="password-input-toggle"
-        aria-label={isVisible ? "Hide password" : "Show password"}
+        aria-label="Show password"
         aria-pressed={isVisible}
         disabled={disabled}
         onClick={() => setIsVisible((previous) => !previous)}
